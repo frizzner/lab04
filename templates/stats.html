@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<div class="heading"><h1>Виручка за днями</h1><a class="button" href="{{ url_for('sales_pdf') }}">Завантажити PDF</a></div>
+<section class="card chart" aria-label="Виручка за днями">
+{% for d in daily %}<div class="bar-row"><time>{{ d.day }}</time><meter min="0" max="{{ peak }}" value="{{ d.revenue }}">{{ d.revenue }}</meter><strong>{{ '%.2f'|format(d.revenue) }} грн</strong></div>{% else %}<p>Оплачених продажів поки немає.</p>{% endfor %}
+</section>{% endblock %}

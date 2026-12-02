@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block body %}<h1>Журнал змін</h1><div class="card overflow"><table><thead><tr><th>Час</th><th>Таблиця</th><th>Операція</th><th>Користувач</th></tr></thead>
+<tbody>{% for row in log %}<tr><td>{{ row.changed_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ row.entity }}</td><td>{{ row.action }}</td><td>{{ row.actor }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

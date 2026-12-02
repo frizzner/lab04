@@ -1,0 +1,40 @@
+:root{font-family:"Segoe UI",sans-serif;color:#203129;background:#f5f4ee;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0}
+.site{background:#14392f;color:#fff}
+nav,main{width:min(1180px,100% - 40px);margin:auto}
+nav{display:flex;align-items:center;gap:24px;min-height:66px;flex-wrap:wrap;padding-block:10px}
+nav a{color:#f5f4ee;text-decoration:none}
+.brand{font-family:Georgia,serif;font-size:1.65rem;font-weight:bold;margin-right:14px}
+.end{margin-left:auto}
+main{padding:34px 0 60px}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3rem);margin:0 0 18px;line-height:1.12}
+.heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.card{border:1px solid #dddcd0;border-radius:12px;background:#fffef9;margin-bottom:18px}
+.filters,.chart,.login,.edit{padding:18px}
+.filters,.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:.92rem;font-weight:600}
+input,select,button,.button{min-height:38px;padding:7px 12px;border-radius:7px;font:inherit}
+input,select{border:1px solid #babfb3;background:white;color:#203129;max-width:100%}
+button,.button{background:#215c47;color:#fff;border:1px solid transparent;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-block}
+.outline{color:#215c47;background:#f4f8f5;border-color:#a8bfb0}
+.danger{background:#883c29}
+a{color:#215c47}
+.overflow{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px 14px;border-bottom:1px solid #e9e7db}
+tr:last-child td{border-bottom:0}
+thead{background:#eeede3}
+small{display:block;color:#56625a}
+.login{max-width:460px;margin:4vh auto}
+.login form,.edit{display:grid;gap:14px}
+.edit{max-width:700px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form-error,.edit .actions{grid-column:1/-1}
+.form-error:empty{display:none}
+.notice{background:#e6f0e8;border:1px solid #b6d0bc;padding:10px 14px;border-radius:7px}
+.notice.error{background:#faeae4;border-color:#e4b8aa}
+.bar-row{display:grid;grid-template-columns:110px minmax(80px,1fr) 110px;gap:12px;align-items:center;padding:6px}
+.bar-row meter{width:100%;height:22px;accent-color:#2d7960}
+.actions input[type=number]{width:70px}
+:focus-visible{outline:2px solid #387f65;outline-offset:3px}
+@media(max-width:630px){nav,main{width:calc(100% - 24px)}nav{gap:12px}.end{margin-left:0}.edit{grid-template-columns:1fr}.bar-row{grid-template-columns:85px 1fr 85px;font-size:.82rem}}

@@ -1,0 +1,15 @@
+﻿Docker Compose: healthy
+Backup: OK
+Archive bytes: 29283
+pg_restore: OK
+Source and restored rows match
+table | rows or total | checksum
+authors|10|66b7f29fe7a31a96ee395f9293551d71
+categories|10|5cb673dea889ee4fa893b29ccad9df93
+books|10|28fec64d738ba47e836aaad9f6e21847
+customers|10|13c977d5d099301f8470b76e152ce65a
+sales|10|e25109cc3cec225c1191e23b2b9d839c
+sale_items|10|2846a25fdff0aac2395d8c63d2ca5442
+users|10|b1d1f376a2cdf2f2df31b587938f3759
+audit_log|90|770f9222d313475c7795086fe4797810
+paid_revenue|8380.00|

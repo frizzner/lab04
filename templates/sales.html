@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<h1>Продажі</h1>{% if is_admin %}<form class="filters card" action="{{ url_for('sales_action') }}" method="post">
+<input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="kind" value="open">
+<label>Покупець<select name="customer" required>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label><button>Відкрити продаж</button></form>{% endif %}
+<div class="card overflow"><table><thead><tr><th>№</th><th>Покупець</th><th>Статус</th><th>Сума, грн</th>{% if is_admin %}<th>Дії</th>{% endif %}</tr></thead><tbody>
+{% for s in sales %}<tr><td>{{ s.id }}</td><td>{{ s.customer }}</td><td>{{ {'open':'Відкрито','paid':'Оплачено','cancelled':'Скасовано'}[s.status] }}</td><td>{{ '%.2f'|format(s.total) }}</td>
+{% if is_admin %}<td>{% if s.status == 'open' %}<form class="actions" action="{{ url_for('sales_action') }}" method="post">
+<input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="sale" value="{{ s.id }}">
+<select name="book" aria-label="Книга">{% for b in books if b.stock > 0 %}<option value="{{ b.id }}">{{ b.title }} ({{ b.stock }})</option>{% endfor %}</select><input type="number" min="1" max="1000" name="quantity" value="1" aria-label="Кількість">
+<button name="kind" value="add">Додати</button><button name="kind" value="pay" class="outline">Оплатити</button><button name="kind" value="cancel" class="outline">Скасувати</button></form>{% else %}—{% endif %}</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div>{% endblock %}
